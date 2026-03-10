@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라인교육연구소 | Local Education & Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C400;
+    --black: #0E0E0E;
+    --white: #F8F7F2;
+    --gray: #888;
+    --light: #F0EFE9;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(20px, 5vw, 60px);
+    height: 64px;
+    background: rgba(14,14,14,0.96);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    border: 2.5px solid var(--yellow);
+    border-bottom: none; border-right: none;
+    position: relative;
+  }
+  .nav-logo-mark::after {
+    content: '';
+    position: absolute; bottom: -8px; right: -8px;
+    width: 14px; height: 14px;
+    background: var(--yellow);
+    border-radius: 50%;
+  }
+  .nav-logo-text {
+    font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: 0.02em;
+  }
+  .nav-logo-text span { color: var(--yellow); }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: rgba(248,247,242,0.6);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    font-size: 13px; font-weight: 700; color: var(--black);
+    background: var(--yellow); padding: 8px 20px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245,196,0,0.4); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px; background: var(--white); transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; align-items: center;
+    padding: clamp(80px, 12vw, 120px) clamp(20px, 8vw, 120px) clamp(60px, 8vw, 100px);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; right: -40px; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 22vw, 320px);
+    color: rgba(245,196,0,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .hero-content { max-width: 760px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(11px, 1.5vw, 13px);
+    color: var(--yellow); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--yellow);
+  }
+  .hero-title {
+    font-size: clamp(42px, 7vw, 96px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .hero-title .accent { color: var(--yellow); }
+  .hero-subtitle {
+    font-size: clamp(22px, 3.5vw, 44px);
+    font-weight: 300;
+    color: rgba(248,247,242,0.5);
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    line-height: 1.2;
+  }
+  .hero-desc {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(248,247,242,0.65);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 52px;
+    font-weight: 300;
+  }
+  .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--yellow); color: var(--black);
+    font-weight: 700; font-size: 15px;
+    padding: 16px 32px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,196,0,0.35); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1.5px solid rgba(248,247,242,0.25); color: rgba(248,247,242,0.7);
+    font-weight: 500; font-size: 15px;
+    padding: 16px 32px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .hero-scroll span {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: rgba(248,247,242,0.3); letter-spacing: 0.15em;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(245,196,0,0.8), transparent);
+    animation: scrollDrop 2s ease-in-out infinite;
+  }
+  @keyframes scrollDrop {
+    0%, 100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    40% { opacity: 1; transform: scaleY(1); }
+    80% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: clamp(64px, 10vw, 120px) clamp(20px, 8vw, 120px); }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--yellow);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 28px; height: 1.5px; background: var(--yellow);
+  }
+  .section-title {
+    font-size: clamp(28px, 4.5vw, 54px);
+    font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: clamp(15px, 1.6vw, 17px);
+    color: #555; line-height: 1.8; font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .about-left {}
+  .about-quote {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 900; line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 32px;
+    position: relative;
+    padding-left: 24px;
+  }
+  .about-quote::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--yellow);
+  }
+  .about-text {
+    font-size: 16px; line-height: 1.9; color: #444; font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .info-list { list-style: none; }
+  .info-list li {
+    display: flex; gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E8E7E1;
+    font-size: 14px; color: #555;
+  }
+  .info-list li:first-child { border-top: 1px solid #E8E7E1; }
+  .info-label { font-weight: 700; color: var(--black); min-width: 72px; }
+  .about-right {}
+  .values-grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px;
+  }
+  .value-card {
+    background: var(--black); color: var(--white);
+    padding: 28px 32px; border-radius: 2px;
+    position: relative; overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .value-card:hover { transform: translateX(6px); }
+  .value-card::before {
+    content: attr(data-num);
+    position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px; color: rgba(245,196,0,0.08);
+    line-height: 1;
+  }
+  .value-title {
+    font-size: 19px; font-weight: 700; color: var(--yellow);
+    margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+  .value-desc { font-size: 14px; line-height: 1.7; color: rgba(248,247,242,0.65); font-weight: 300; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--light); }
+  .services-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end;
+    margin-bottom: 60px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 36px 28px; border-radius: 2px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--yellow); transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  }
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .service-icon svg { width: 100%; height: 100%; }
+  .service-title {
+    font-size: 18px; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 14px; line-height: 1.3;
+  }
+  .service-desc { font-size: 14px; color: #666; line-height: 1.8; font-weight: 300; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end;
+    margin-bottom: 52px;
+  }
+  .project-tabs {
+    display: flex; gap: 0; margin-bottom: 36px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 20px; font-size: 13px; font-weight: 700;
+    color: #999; background: none; border: 1px solid #DDD;
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: all 0.2s; margin-right: -1px;
+  }
+  .tab-btn.active {
+    background: var(--black); color: var(--yellow); border-color: var(--black); z-index: 1;
+  }
+  .tab-btn:hover:not(.active) { background: var(--light); color: var(--black); }
+  .project-list { list-style: none; }
+  .project-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 18px 0; border-bottom: 1px solid #EEEDE8;
+    transition: background 0.15s; cursor: default;
+  }
+  .project-item:hover { background: var(--light); margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+  .project-item:first-child { border-top: 1px solid #EEEDE8; }
+  .project-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--yellow); flex-shrink: 0; margin-top: 7px;
+  }
+  .project-name { font-size: 15px; font-weight: 500; line-height: 1.6; flex: 1; }
+  .project-year {
+    font-family: 'Space Mono', monospace; font-size: 12px;
+    color: #999; flex-shrink: 0;
+  }
+  .project-list.hidden { display: none; }
+
+  /* ── TEAM ── */
+  #team { background: var(--black); }
+  #team .section-title { color: var(--white); }
+  #team .section-desc { color: rgba(248,247,242,0.55); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; margin-top: 60px;
+  }
+  .team-card {
+    text-align: center; padding: 40px 24px;
+    border: 1px solid rgba(248,247,242,0.08);
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.25s;
+  }
+  .team-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .team-avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    border: 2px solid rgba(245,196,0,0.3);
+    margin: 0 auto 20px;
+    overflow: hidden; background: #222;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-avatar svg { width: 52px; height: 52px; }
+  .team-name {
+    font-size: 20px; font-weight: 700; color: var(--white);
+    letter-spacing: -0.01em; margin-bottom: 4px;
+  }
+  .team-role {
+    font-size: 13px; color: var(--yellow); font-weight: 500;
+    margin-bottom: 20px; letter-spacing: 0.05em;
+  }
+  .team-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .tag {
+    font-size: 12px; color: rgba(248,247,242,0.5);
+    background: rgba(248,247,242,0.06);
+    padding: 4px 10px; border-radius: 2px; font-weight: 400;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--yellow); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .contact-left .section-label { color: rgba(0,0,0,0.4); }
+  .contact-left .section-label::before { background: rgba(0,0,0,0.4); }
+  .contact-left .section-title { color: var(--black); }
+  .contact-left .section-desc { color: rgba(0,0,0,0.65); }
+  .contact-info { margin-top: 40px; }
+  .contact-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.12);
+    font-size: 15px;
+  }
+  .contact-row:first-child { border-top: 1px solid rgba(0,0,0,0.12); }
+  .contact-key { font-weight: 700; min-width: 64px; color: rgba(0,0,0,0.5); font-size: 13px; padding-top: 2px; }
+  .contact-val { font-weight: 500; color: var(--black); line-height: 1.5; }
+  .contact-right {
+    background: var(--black);
+    padding: 48px 44px; border-radius: 2px;
+    color: var(--white);
+  }
+  .contact-right h3 {
+    font-size: 22px; font-weight: 700; margin-bottom: 8px;
+    color: var(--yellow);
+  }
+  .contact-right p { font-size: 14px; color: rgba(248,247,242,0.5); margin-bottom: 32px; line-height: 1.7; }
+  .cta-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--yellow); color: var(--black);
+    font-weight: 700; font-size: 15px;
+    padding: 16px 32px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .cta-link:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,196,0,0.3); }
+  .cta-link.outline {
+    background: transparent; color: rgba(248,247,242,0.7);
+    border: 1.5px solid rgba(248,247,242,0.2);
+  }
+  .cta-link.outline:hover { border-color: var(--yellow); color: var(--yellow); box-shadow: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    padding: 36px clamp(20px, 8vw, 120px);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { font-size: 13px; font-weight: 700; color: rgba(248,247,242,0.3); letter-spacing: 0.03em; }
+  .footer-copy { font-size: 12px; color: rgba(248,247,242,0.2); font-family: 'Space Mono', monospace; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { padding: 100px 24px 80px; min-height: 100svh; }
+    .hero-bg-text { right: -20px; font-size: 90px; }
+    .hero-cta-group { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .services-intro { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-intro { grid-template-columns: 1fr; gap: 24px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-right { padding: 32px 28px; }
+
+    section { padding: 64px 20px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Mobile nav overlay */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(14,14,14,0.98);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 24px; font-weight: 700; color: var(--white);
+    text-decoration: none; letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--yellow); }
+  .mobile-close {
+    position: absolute; top: 20px; right: 24px;
+    font-size: 28px; color: var(--white); cursor: pointer; background: none; border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark"></div>
+    <div class="nav-logo-text"><span>라인</span>교육연구소</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#services">사업영역</a></li>
+    <li><a href="#projects">수행사례</a></li>
+    <li><a href="#team">팀</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">문의하기</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">소개</a>
+  <a href="#services" onclick="closeMobile()">사업영역</a>
+  <a href="#projects" onclick="closeMobile()">수행사례</a>
+  <a href="#team" onclick="closeMobile()">팀</a>
+  <a href="#contact" onclick="closeMobile()" style="color:var(--yellow)">문의하기</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">LAAIN</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Local Education & Consulting</div>
+    <h1 class="hero-title">
+      의미있고<br>
+      <span class="accent">재미있는</span><br>
+      배움
+    </h1>
+    <p class="hero-subtitle">이 일어나도록 돕습니다</p>
+    <p class="hero-desc">
+      모든 사람은 잠재력을 가지고 있습니다.<br>
+      우리는 사람과 사람 사이의 대화를 연결하고,<br>
+      그 과정 속에서 배움이 스스로 일어나도록 설계합니다.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#services" class="btn-primary">사업영역 보기 →</a>
+      <a href="#projects" class="btn-secondary">수행사례 보기</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="section-label">About Us</div>
+      <div class="about-quote">
+        춤추지 말고,<br>춤추게 하라
+      </div>
+      <p class="about-text">
+        라인교육연구소(羅人)의 이름에는 <strong>모든 사람은 잠재력을 가지고 있다</strong>는 믿음이 담겨 있습니다.<br><br>
+        가르치기보다 스스로 생각하고 움직이게 만드는 과정을 설계합니다.
+        어려운 것은 쉽게, 쉬운 것은 깊게, 깊은 것은 유쾌하게 풀어냅니다.
+      </p>
+      <ul class="info-list">
+        <li><span class="info-label">설립</span><span>2018년 3월 (법인전환 2021년 4월)</span></li>
+        <li><span class="info-label">주소</span><span>전주시 덕진구 안전로 106, 제일빌딩 3층</span></li>
+        <li><span class="info-label">전화</span><span>063.237.5850</span></li>
+        <li><span class="info-label">이메일</span><span>ceo@laain.kr</span></li>
+      </ul>
+    </div>
+    <div class="about-right reveal" style="transition-delay:0.15s">
+      <div class="values-grid">
+        <div class="value-card" data-num="01">
+          <div class="value-title">공감</div>
+          <div class="value-desc">사람과 상황을 먼저 이해합니다. 고객과 참여자의 이야기를 듣고, 문제의 맥락과 가능성을 함께 발견합니다.</div>
+        </div>
+        <div class="value-card" data-num="02">
+          <div class="value-title">최적화</div>
+          <div class="value-desc">목적에 맞게 과정을 설계합니다. 회의·교육·프로젝트가 논의와 결정, 실행으로 이어지도록 가장 적절한 구조를 만듭니다.</div>
+        </div>
+        <div class="value-card" data-num="03">
+          <div class="value-title">지속성</div>
+          <div class="value-desc">끊임없이 배우고 연구합니다. 학습과 연구를 통해 방법을 고도화하고, 더 나은 과정을 만들기 위해 계속 질문합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div class="reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">사업영역</h2>
+    </div>
+    <p class="section-desc reveal" style="transition-delay:0.1s">
+      회의·교육·프로젝트 전 영역에서 사람이 스스로 생각하고 움직이는 과정을 설계합니다.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="8" width="36" height="28" rx="2" stroke="#F5C400" stroke-width="2.5"/>
+          <line x1="14" y1="20" x2="34" y2="20" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="14" y1="28" x2="26" y2="28" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="38" cy="38" r="6" fill="#0E0E0E" stroke="#F5C400" stroke-width="2"/>
+          <line x1="35" y1="38" x2="41" y2="38" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+          <line x1="38" y1="35" x2="38" y2="41" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="service-title">회의와 워크숍을<br>설계합니다</h3>
+      <p class="service-desc">정책·사업과제·실행전략·비전수립·아이디어 도출을 위한 주제별 회의·워크숍 기획 및 운영</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="16" r="8" stroke="#F5C400" stroke-width="2.5"/>
+          <path d="M10 38c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 22l4 4-4 4" stroke="#F5C400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="36" y1="26" x2="40" y2="26" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="service-title">사람을 키우는<br>교육을 만듭니다</h3>
+      <p class="service-desc">퍼실리테이터·활동가·실무자·중간지원조직 역량강화를 위한 교육과정 및 양성과정 기획·운영</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="10" stroke="#F5C400" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="3" fill="#F5C400"/>
+          <line x1="24" y1="6" x2="24" y2="14" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="24" y1="34" x2="24" y2="42" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="6" y1="24" x2="14" y2="24" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="34" y1="24" x2="42" y2="24" stroke="#F5C400" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="service-title">지역과 조직의<br>문제를 함께 풀어봅니다</h3>
+      <p class="service-desc">주민·시민·구성원이 직접 참여하는 리빙랩·참여형 문제해결 프로젝트 설계·운영</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-intro">
+    <div class="reveal">
+      <div class="section-label">Selected Projects</div>
+      <h2 class="section-title">주요 수행사례</h2>
+    </div>
+    <p class="section-desc reveal" style="transition-delay:0.1s">
+      2018년 설립 이후 지역사회, 공공기관, 기업과 함께 수백 건의 프로젝트를 수행해 왔습니다.
+    </p>
+  </div>
+
+  <div class="project-tabs">
+    <button class="tab-btn active" onclick="showTab('living')">리빙랩·참여형</button>
+    <button class="tab-btn" onclick="showTab('workshop')">회의·워크숍</button>
+    <button class="tab-btn" onclick="showTab('edu')">교육·양성과정</button>
+    <button class="tab-btn" onclick="showTab('vision')">비전·전략수립</button>
+    <button class="tab-btn" onclick="showTab('youth')">아동·청소년</button>
+    <button class="tab-btn" onclick="showTab('forum')">행사·공론장</button>
+  </div>
+
+  <ul class="project-list" id="tab-living">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">주민주도 통합돌봄체계 구축을 위한 리빙랩 사업 (전주대학교 산학협력단)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">영화의 거리 활성화를 위한 리빙랩 시민참여단 운영 ((재)전주정보문화산업진흥원)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">문화도시 완주 리빙랩 – 우리동네 문화실험 ((재)완주문화재단)</div><div class="project-year">2024~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">전북 이차전지기업 디지털혁신 리빙랩 운영 (한국전자기술연구원)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">탄소중립 리빙랩 연구용역 및 시범사업 운영 (전북특별자치도 탄소중립지원센터)</div><div class="project-year">2022~23</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">교통약자 이동권 보장 대중교통 안전서비스 스스로해결단 실증평가 (화성시청)</div><div class="project-year">2020~22</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">농민참여형 농촌 현안해결 리빙랩 프로젝트 (한국전자기술연구원)</div><div class="project-year">2020~21</div></li>
+  </ul>
+
+  <ul class="project-list hidden" id="tab-workshop">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">농촌공간 재구조화 기본계획 수립을 위한 읍면대토론회 (주식회사 엔브이)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">기초생활거점조성사업 2단계 역량강화 (남원시)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">천안시 주민참여 읍면발전계획 수립 (천안시마을공동체지원센터)</div><div class="project-year">2024~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">찾아가는 주민참여예산 읍면동 지역회의 (보령시)</div><div class="project-year">2021~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">군산시 공무원 정책반올림 (군산시청)</div><div class="project-year">2022</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">해남군 농어촌협약 담당공무원 워크숍 (해남군 농어촌협약지원센터)</div><div class="project-year">2022</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">DMO활성화 지역주민주도형 관광활성화 워크숍 ((재)익산문화관광재단)</div><div class="project-year">2021~22</div></li>
+  </ul>
+
+  <ul class="project-list hidden" id="tab-edu">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">아동권리 실현을 위한 소통리더 퍼실리테이션 역량강화과정 (초록우산 광주지역본부)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">경남 농촌공간 재구조화 공통교육 (한국농어촌공사 경남지역본부)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">시군역량강화사업 농촌대학 – 지역리더 지역계획 퍼실리테이터 양성과정 (보령시)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">전남 농어촌지역개발 전문인력 육성과정 (전남대학교)</div><div class="project-year">2024~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">여주시 지역계획퍼실리테이터 양성과정 (여주시 사회적공동체지원센터)</div><div class="project-year">2022</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">지역계획퍼실리테이터 양성과정 (합천군)</div><div class="project-year">2022</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">마을만들기 전문가 양성과정 (부안농어촌종합지원센터)</div><div class="project-year">2022</div></li>
+  </ul>
+
+  <ul class="project-list hidden" id="tab-vision">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">장수군가족센터 중장기발전계획 수립 전사워크숍 (장수군가족센터)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">임실시니어클럽 ESG 비전수립 워크숍 (임실시니어클럽)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">김제 신활력플러스 청년사업체 비전수립 프로젝트 (김제시 신활력플러스추진단)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">부서별 비전내재화 워크숍 (주식회사 한백)</div><div class="project-year">2023</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">강원랜드 비전·미션 수립 (재단법인 강원랜드희망재단)</div><div class="project-year">2020</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">서울특별시 다시서기종합지원센터 비전수립 (한국자원봉사센터협회)</div><div class="project-year">2018</div></li>
+  </ul>
+
+  <ul class="project-list hidden" id="tab-youth">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">교권과 학생 인권의 상호존중 문화조성을 위한 학생 원탁토의 (전북교육인권센터)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">기업현직 임직원에게 배우는 AI커리어 부트캠프 (전북대학교 산학협력단)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">글로벌허브도시 조성 종합계획을 위한 청소년계획단 운영 (부산연구원)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">부안 청년포럼 운영 (부안군)</div><div class="project-year">2024~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">국립대학육성사업 전북·제주지역 리빙랩 캠프 (전북대학교 교육혁신처)</div><div class="project-year">2024~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">전북미래농정 MZ세대 타운홀미팅 기획운영 (전북농어촌종합지원센터)</div><div class="project-year">2022~25</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">청년정책포럼단 정책발굴 워크숍 기획운영 ((재)전북창조경제혁신센터)</div><div class="project-year">2022~25</div></li>
+  </ul>
+
+  <ul class="project-list hidden" id="tab-forum">
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">한바탕전주 시민대토론회 (전주시)</div><div class="project-year">2023~현재</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">부안군 지속가능발전 의제 B-SDGs 100인 원탁회의 (부안군)</div><div class="project-year">2025</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">2024 진안박람회 (진안군 사회적경제지원센터)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">전국 농촌신활력플러스 액션그룹 박람회 (전북농촌신활력플러스협의회)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">주민주도 생활공동체 민관협력주민자치 성과공유회 (남원시)</div><div class="project-year">2024</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">진안군 농촌신활력플러스 심포지엄 (진안군신활력플러스사업추진단)</div><div class="project-year">2023</div></li>
+    <li class="project-item"><div class="project-dot"></div><div class="project-name">탄소중립 시민 실천방안 도출 타운홀미팅 (남원시농촌신활력플러스추진단)</div><div class="project-year">2022</div></li>
+  </ul>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label">Meet Our Team</div>
+  <h2 class="section-title" style="color:var(--white)">라인의 사람들</h2>
+  <p class="section-desc" style="color:rgba(248,247,242,0.5)">각기 다른 전문성을 가진 우리가 함께 더 나은 배움을 설계합니다.</p>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">
+        <svg viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="18" r="10" stroke="#F5C400" stroke-width="2"/>
+          <path d="M8 44c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="team-name">라 서 현</div>
+      <div class="team-role">대표이사</div>
+      <div class="team-tags">
+        <span class="tag">퍼실리테이션</span>
+        <span class="tag">의사결정</span>
+        <span class="tag">문제해결</span>
+        <span class="tag">구조적사고</span>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.1s">
+      <div class="team-avatar">
+        <svg viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="18" r="10" stroke="#F5C400" stroke-width="2"/>
+          <path d="M8 44c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="team-name">박 은 하</div>
+      <div class="team-role">본부장</div>
+      <div class="team-tags">
+        <span class="tag">교육심리학</span>
+        <span class="tag">동기부여</span>
+        <span class="tag">공감소통</span>
+        <span class="tag">회복탄력성</span>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.2s">
+      <div class="team-avatar">
+        <svg viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="18" r="10" stroke="#F5C400" stroke-width="2"/>
+          <path d="M8 44c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="#F5C400" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="team-name">김 연 미</div>
+      <div class="team-role">이사</div>
+      <div class="team-tags">
+        <span class="tag">레크리에이션</span>
+        <span class="tag">스피치</span>
+        <span class="tag">표현력향상</span>
+        <span class="tag">자신감업</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">함께 만들어요</h2>
+      <p class="section-desc">
+        회의, 워크숍, 교육, 프로젝트 무엇이든 먼저 이야기를 들어보겠습니다.
+      </p>
+      <div class="contact-info">
+        <div class="contact-row"><span class="contact-key">주소</span><span class="contact-val">전주시 덕진구 안전로 106<br>제일빌딩 3층</span></div>
+        <div class="contact-row"><span class="contact-key">전화</span><span class="contact-val">063.237.5850</span></div>
+        <div class="contact-row"><span class="contact-key">팩스</span><span class="contact-val">063.237.5851</span></div>
+        <div class="contact-row"><span class="contact-key">이메일</span><span class="contact-val">ceo@laain.kr</span></div>
+      </div>
+    </div>
+    <div class="contact-right reveal" style="transition-delay:0.15s">
+      <h3>문의하기</h3>
+      <p>어떤 주제든 가능합니다.<br>이야기를 들려주시면 함께 설계해 드리겠습니다.</p>
+      <a href="mailto:ceo@laain.kr" class="cta-link">이메일로 문의하기 →</a>
+      <a href="tel:0632375850" class="cta-link outline">전화로 문의하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">라인교육연구소 · LAAIN LOCAL EDUCATION & CONSULTING</div>
+  <div class="footer-copy">© 2025 LAAIN. All rights reserved.</div>
+</footer>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Project tabs
+  function showTab(id) {
+    document.querySelectorAll('.project-list').forEach(l => l.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.remove('hidden');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
